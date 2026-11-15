@@ -1,0 +1,62 @@
+:root {
+  --text: #26325a;
+  --muted: #5d6a95;
+  --accent: #ff8f3f;
+  --accent-edge: #d4621b;
+  --card: #ffffff;
+  --sky-top: #7fc8ff;
+  --sky-bottom: #c9b8ff;
+  --line: #e4e9f8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e8ecff;
+    --muted: #a9b3d9;
+    --card: #1d2340;
+    --sky-top: #1b2a55;
+    --sky-bottom: #2d2257;
+    --line: #2f3866;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+a { color: var(--accent-edge); }
+@media (prefers-color-scheme: dark) { a { color: var(--accent); } }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
+.card {
+  background: var(--card);
+  border-radius: 28px;
+  border-bottom: 8px solid var(--line);
+  box-shadow: 0 10px 30px rgba(40, 25, 90, 0.18);
+  padding: 28px 24px;
+}
+header.hero { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+header.hero img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 6px 18px rgba(40,25,90,.25); }
+h1 { font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; font-size: 2.2rem; margin: 0; letter-spacing: .5px; }
+h2 { font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; margin: 1.6em 0 .4em; }
+.tag { color: var(--muted); margin: 4px 0 0; font-weight: 600; }
+.btn {
+  display: inline-block; margin-top: 22px; padding: 14px 26px; border-radius: 999px;
+  background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 800;
+  border-bottom: 5px solid var(--accent-edge);
+}
+.banner { width: 100%; border-radius: 20px; margin: 24px 0 8px; display: block; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.shots img { width: 100%; border-radius: 18px; display: block; box-shadow: 0 6px 18px rgba(40,25,90,.18); }
+ul { padding-left: 1.2em; }
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 24px; }
+footer a { margin: 0 8px; }
+.muted { color: var(--muted); }
+hr { border: 0; border-top: 2px solid var(--line); margin: 2.2em 0; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.8rem; }
+  .card { padding: 22px 18px; }
+  header.hero img { width: 88px; height: 88px; }
+}
